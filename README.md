@@ -1,4 +1,5 @@
 # React + Firebase Simple Chat Platform
+Hackathon practice 1
 
 ## Previews
 ![Home Preview](previews/home.png)
