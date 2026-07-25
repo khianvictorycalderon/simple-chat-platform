@@ -83,9 +83,11 @@ export default function Sidebar({
             >
               <Avatar user={u} />
               <div className="min-w-0 flex-1">
-                <p className="text-white font-semibold truncate">{fullName(u)}</p>
+                <p className={`font-semibold truncate ${u.deleted ? "text-neutral-500 italic" : "text-white"}`}>
+                  {u.deleted ? "Deleted account" : fullName(u)}
+                </p>
                 <p className="text-neutral-400 text-xs truncate">
-                  {chat?.lastMessage || "Say hello \u{1F44B}"}
+                  {u.deleted ? "This person deleted their account" : (chat?.lastMessage || "Say hello \u{1F44B}")}
                 </p>
               </div>
             </button>

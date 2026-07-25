@@ -51,8 +51,12 @@ export default function ChatWindow({ currentUid, otherUser, messages, onSend }: 
       <div className="flex items-center gap-3 px-5 py-3 border-b border-red-900/60 bg-neutral-950">
         <Avatar user={otherUser} />
         <div className="min-w-0">
-          <p className="text-white font-semibold truncate">{fullName(otherUser)}</p>
-          <p className="text-neutral-500 text-xs truncate">{otherUser.email}</p>
+          <p className={`font-semibold truncate ${otherUser.deleted ? "text-neutral-500 italic" : "text-white"}`}>
+            {otherUser.deleted ? "Deleted account" : fullName(otherUser)}
+          </p>
+          <p className="text-neutral-500 text-xs truncate">
+            {otherUser.deleted ? "This person deleted their account" : otherUser.email}
+          </p>
         </div>
       </div>
 
@@ -91,35 +95,41 @@ export default function ChatWindow({ currentUid, otherUser, messages, onSend }: 
       </div>
 
       {/* Composer */}
-      <form
-        onSubmit={handleSubmit}
-        className="flex items-center gap-3 px-4 py-3 border-t border-red-900/60 bg-neutral-950"
-      >
-        <input
-          className="
-            flex-1 bg-red-950/40 rounded-full px-4 py-2 text-white
-            border border-red-900/60 outline-none
-            focus:ring-2 focus:ring-red-600 focus:bg-red-950/70
-            placeholder:text-neutral-500
-          "
-          type="text"
-          placeholder="Type a message..."
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-        />
-        <button
-          type="submit"
-          disabled={!draft.trim() || isSending}
-          className="
-            cursor-pointer shrink-0 px-5 py-2 rounded-full
-            bg-red-600 hover:bg-red-500 text-white font-semibold
-            transition duration-300
-            disabled:cursor-not-allowed disabled:bg-red-800/80 disabled:text-neutral-400
-          "
+      {otherUser.deleted ? (
+        <div className="px-4 py-3 border-t border-red-900/60 bg-neutral-950 text-center text-neutral-500 text-sm">
+          You can't send new messages — this account no longer exists.
+        </div>
+      ) : (
+        <form
+          onSubmit={handleSubmit}
+          className="flex items-center gap-3 px-4 py-3 border-t border-red-900/60 bg-neutral-950"
         >
-          Send
-        </button>
-      </form>
+          <input
+            className="
+              flex-1 bg-red-950/40 rounded-full px-4 py-2 text-white
+              border border-red-900/60 outline-none
+              focus:ring-2 focus:ring-red-600 focus:bg-red-950/70
+              placeholder:text-neutral-500
+            "
+            type="text"
+            placeholder="Type a message..."
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+          />
+          <button
+            type="submit"
+            disabled={!draft.trim() || isSending}
+            className="
+              cursor-pointer shrink-0 px-5 py-2 rounded-full
+              bg-red-600 hover:bg-red-500 text-white font-semibold
+              transition duration-300
+              disabled:cursor-not-allowed disabled:bg-red-800/80 disabled:text-neutral-400
+            "
+          >
+            Send
+          </button>
+        </form>
+      )}
 
     </div>
   );

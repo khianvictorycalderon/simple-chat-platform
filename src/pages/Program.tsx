@@ -111,7 +111,23 @@ export default function ProgramPage() {
 
   const handleLogout = () => signOut(auth);
 
-  const selectedUser = users.find((u) => u.uid === selectedUid) || null;
+  // Known profiles, plus placeholders for any conversation whose other
+  // participant deleted their account (their messages are kept, but their
+  // `users` document no longer exists).
+  const contacts: UserProfile[] = [
+    ...users,
+    ...Object.keys(chatsByUid)
+      .filter((otherUid) => !users.some((u) => u.uid === otherUid))
+      .map((otherUid) => ({
+        uid: otherUid,
+        firstName: "Deleted",
+        lastName: "Account",
+        email: "",
+        deleted: true,
+      })),
+  ];
+
+  const selectedUser = contacts.find((u) => u.uid === selectedUid) || null;
 
   if (!currentUserProfile) return null;
 
@@ -122,7 +138,7 @@ export default function ProgramPage() {
       <div className={`h-full ${selectedUid ? "hidden lg:flex" : "flex"} w-full lg:w-auto`}>
         <Sidebar
           currentUserProfile={currentUserProfile}
-          users={users}
+          users={contacts}
           chatsByUid={chatsByUid}
           selectedUid={selectedUid}
           onSelectUser={setSelectedUid}

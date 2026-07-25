@@ -6,6 +6,9 @@ export interface UserProfile {
   lastName: string;
   email: string;
   createdAt?: Timestamp;
+  // Not a real Firestore field — set client-side when a chat references
+  // a uid whose `users` document no longer exists (account was deleted).
+  deleted?: boolean;
 }
 
 export interface ChatMessage {

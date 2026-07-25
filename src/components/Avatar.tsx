@@ -1,7 +1,7 @@
 import { initials } from "../misc";
 
 interface AvatarProps {
-  user: { firstName: string; lastName: string };
+  user: { firstName: string; lastName: string; deleted?: boolean };
   size?: "sm" | "md" | "lg";
 }
 
@@ -17,12 +17,14 @@ export default function Avatar({ user, size = "md" }: AvatarProps) {
       className={`
         ${sizeStyles[size]}
         shrink-0 rounded-full
-        bg-red-600/80 border border-red-500/60
         flex items-center justify-center
         font-bold text-white
+        ${user.deleted
+          ? "bg-neutral-700/70 border border-neutral-600"
+          : "bg-red-600/80 border border-red-500/60"}
       `}
     >
-      {initials(user)}
+      {user.deleted ? "?" : initials(user)}
     </div>
   );
 }
