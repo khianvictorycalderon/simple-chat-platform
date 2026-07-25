@@ -6,10 +6,11 @@ interface InputLabelProps {
     value: any;
     setValue: React.Dispatch<React.SetStateAction<any>>;
     placeholder?: string;
+    required?: boolean;
 }
 
 export default function InputLabel({
-    label, type, value, setValue, placeholder
+    label, type, value, setValue, placeholder, required
 }: InputLabelProps) {
   return (
     <div className="flex flex-col gap-2">
@@ -24,6 +25,7 @@ export default function InputLabel({
             value={value}
             onChange={(e) => setValue(e.target.value)}
             placeholder={placeholder || `Enter your ${label.charAt(0).toLowerCase()}${label.slice(1)}...`}
+            required={required || false}
         />
     </div>
   );

@@ -13,7 +13,7 @@ export default function LoginPage() {
       
       <h2 
         className="
-          text-2xl font-bold px-8 my-4
+          text-2xl font-bold px-8 my-4 text-center
         "
         >Login your <span className="text-red-500">Account</span></h2>
 
@@ -24,6 +24,7 @@ export default function LoginPage() {
             type="email"
             value={email}
             setValue={setEmail}
+            required
           />
 
           <InputLabel
@@ -31,6 +32,7 @@ export default function LoginPage() {
             type="password"
             value={password}
             setValue={setPassword}
+            required
           />
 
           <InputSubmit
