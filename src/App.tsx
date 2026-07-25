@@ -1,7 +1,10 @@
+import { Routes } from "react-router-dom";
+
 export default function App() {
+
   return (
-    <>
-      <p className="text-red-600">Simple chat platform</p>
-    </>
+    <Routes>
+
+    </Routes>
   );
 }
