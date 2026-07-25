@@ -11,6 +11,7 @@
     VITE_FIREBASE_APP_ID=<your-firebase-app-id>
     VITE_FIREBASE_MEASUREMENT_ID=<your-firebase-measurement-id>
     ```
+    *NOTE: Replace with your actual database credentials.*
 2. `npm install`
 3. `npm run dev`
 
