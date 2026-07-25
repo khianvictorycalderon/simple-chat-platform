@@ -12,7 +12,7 @@ import PrivateLayout from "./layouts/Private";
 
 export default function App() {
 
-  const [user, setUser] = useState<User | null>();
+  const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   
   // Simple Authentication
