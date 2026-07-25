@@ -79,7 +79,7 @@ export default function ChatWindow({ currentUid, otherUser, messages, onSend }: 
                     : "bg-neutral-800 text-neutral-100 rounded-bl-sm"}
                 `}
               >
-                <p className="whitespace-pre-wrap break-words">{msg.text}</p>
+                <p className="whitespace-pre-wrap wrap-break-words">{msg.text}</p>
                 <p className={`text-[10px] mt-1 ${isMine ? "text-red-100/70" : "text-neutral-400"}`}>
                   {formatTime(msg)}
                 </p>
