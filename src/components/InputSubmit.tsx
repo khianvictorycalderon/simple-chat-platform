@@ -1,6 +1,6 @@
 interface InputSubmitProps {
     label: string;
-    disabled: boolean;
+    disabled?: boolean;
 }
 
 export default function InputSubmit({
