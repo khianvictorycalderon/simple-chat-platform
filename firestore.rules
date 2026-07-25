@@ -1,0 +1,54 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Rule for the `users` collection
+    match /users/{userId} {
+      // Any signed-in user can read profiles, so people can be found
+      // and displayed in the contacts list / chat headers.
+      allow read: if request.auth != null;
+
+      // Only the owner can create, update, or delete their own document.
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Rule for the `chats` collection — one document per 1:1 conversation
+    match /chats/{chatId} {
+      // Only the two participants can read the conversation.
+      allow read: if request.auth != null
+                  && request.auth.uid in resource.data.participants;
+
+      // A chat can be created by either participant, as long as they
+      // include themselves and the conversation is strictly between two people.
+      allow create: if request.auth != null
+                    && request.auth.uid in request.resource.data.participants
+                    && request.resource.data.participants.size() == 2;
+
+      // Only existing participants can update the chat (e.g. last message preview),
+      // and the participants list itself can never change after creation.
+      allow update: if request.auth != null
+                    && request.auth.uid in resource.data.participants
+                    && request.resource.data.participants == resource.data.participants;
+
+      allow delete: if false;
+
+      // Rule for messages inside a chat
+      match /messages/{messageId} {
+        // Only participants of the parent chat can read its messages.
+        allow read: if request.auth != null
+                    && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+
+        // A message can only be created by a participant, and only
+        // "as themselves" (senderId must match the caller).
+        allow create: if request.auth != null
+                      && request.auth.uid == request.resource.data.senderId
+                      && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants;
+
+        // Messages are immutable once sent.
+        allow update: if false;
+        allow delete: if false;
+      }
+    }
+  }
+}

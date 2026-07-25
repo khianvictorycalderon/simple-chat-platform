@@ -2,9 +2,8 @@ import { Outlet } from "react-router-dom";
 
 export default function PrivateLayout() {
   return (
-    <>
-        <h2 className="text-2xl font-bold">Private Layout</h2>
-        <Outlet/>
-    </>
+    <div className="h-screen w-full bg-neutral-900">
+      <Outlet/>
+    </div>
   );
 }

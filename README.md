@@ -20,3 +20,14 @@
 - `tailwindcss`
 - `@tailwindcss/vite`
 - `react-router-dom`
+
+## Firestore data model
+- `users/{uid}` — `firstName`, `lastName`, `email`, `createdAt`. Readable by any signed-in user (needed to show the contacts list); writable only by its owner.
+- `chats/{chatId}` — one document per 1:1 conversation, `chatId` is the two user ids sorted and joined with `__`. Fields: `participants` (array of the two uids), `lastMessage`, `lastMessageAt`.
+- `chats/{chatId}/messages/{messageId}` — `senderId`, `text`, `createdAt`. Messages are immutable once sent.
+
+## Firestore rules
+`firestore.rules` in the project root contains the security rules for the collections above (users directory read access, chat/message access restricted to the two participants). Deploy it with the Firebase CLI:
+```
+firebase deploy --only firestore:rules
+```
